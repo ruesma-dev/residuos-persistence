@@ -8,8 +8,6 @@ from pydantic import BaseModel, Field
 
 class EnvelopeMeta(BaseModel):
     prompt_key: str
-
-    # ✅ evitamos shadowing: internamente schema_name, pero aceptamos input key "schema"
     schema_name: str = Field(alias="schema")
 
     source_sha256: Optional[str] = None

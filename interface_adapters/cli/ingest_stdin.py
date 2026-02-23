@@ -31,15 +31,15 @@ def main() -> int:
         target_kwargs=settings.target_connect_kwargs(),
         admin_kwargs=settings.admin_connect_kwargs(),
         db_name=settings.pg_db,
-        owner_user=settings.pg_user,  # ✅ para CREATE DATABASE OWNER
+        owner_user=settings.pg_user,
     )
 
     repo.ensure_database_exists()
     repo.ensure_schema()
 
-    extraction_id = repo.upsert_envelope(envelope)
+    result = repo.ingest_envelope(envelope)
 
-    sys.stdout.write(json.dumps({"ok": True, "extraction_id": str(extraction_id)}))
+    sys.stdout.write(json.dumps(result, ensure_ascii=False))
     return 0
 
 
